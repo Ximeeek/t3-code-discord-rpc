@@ -20,17 +20,17 @@ The committed sources are in [`assets/discord-presence/svg`](../../assets/discor
 | Key          | Source           | Upload dimensions |
 | ------------ | ---------------- | ----------------- |
 | `presence`   | `presence.svg`   | 1024 × 1024       |
-| `thinking`   | `thinking.svg`   | 256 × 256         |
-| `planning`   | `planning.svg`   | 256 × 256         |
-| `commands`   | `commands.svg`   | 256 × 256         |
-| `editing`    | `editing.svg`    | 256 × 256         |
-| `reading`    | `reading.svg`    | 256 × 256         |
-| `searching`  | `searching.svg`  | 256 × 256         |
-| `browsing`   | `browsing.svg`   | 256 × 256         |
-| `approval`   | `approval.svg`   | 256 × 256         |
-| `delegating` | `delegating.svg` | 256 × 256         |
-| `running`    | `running.svg`    | 256 × 256         |
-| `idle`       | `idle.svg`       | 256 × 256         |
+| `thinking`   | `thinking.svg`   | 1024 × 1024       |
+| `planning`   | `planning.svg`   | 1024 × 1024       |
+| `commands`   | `commands.svg`   | 1024 × 1024       |
+| `editing`    | `editing.svg`    | 1024 × 1024       |
+| `reading`    | `reading.svg`    | 1024 × 1024       |
+| `searching`  | `searching.svg`  | 1024 × 1024       |
+| `browsing`   | `browsing.svg`   | 1024 × 1024       |
+| `approval`   | `approval.svg`   | 1024 × 1024       |
+| `delegating` | `delegating.svg` | 1024 × 1024       |
+| `running`    | `running.svg`    | 1024 × 1024       |
+| `idle`       | `idle.svg`       | 1024 × 1024       |
 
 After `vp i`, regenerate from the repository root using the pinned Node runtime:
 

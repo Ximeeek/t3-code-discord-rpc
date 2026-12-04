@@ -12,17 +12,17 @@ import sharp from "sharp";
 
 const ASSETS = [
   ["presence", 1024],
-  ["thinking", 256],
-  ["planning", 256],
-  ["commands", 256],
-  ["editing", 256],
-  ["reading", 256],
-  ["searching", 256],
-  ["browsing", 256],
-  ["approval", 256],
-  ["delegating", 256],
-  ["running", 256],
-  ["idle", 256],
+  ["thinking", 1024],
+  ["planning", 1024],
+  ["commands", 1024],
+  ["editing", 1024],
+  ["reading", 1024],
+  ["searching", 1024],
+  ["browsing", 1024],
+  ["approval", 1024],
+  ["delegating", 1024],
+  ["running", 1024],
+  ["idle", 1024],
 ] as const;
 
 class DiscordPresenceAssetRenderError extends Schema.TaggedError<DiscordPresenceAssetRenderError>()(
