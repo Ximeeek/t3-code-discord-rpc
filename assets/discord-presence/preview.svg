@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="288" viewBox="0 0 760 288" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Presence activity illustration</title>
+  <desc id="desc">An example profile activity card with original orbital art, Editing code, Codex, GPT-6.1 Sol, high effort, and an elapsed timer. The application name is Agent Presence.</desc>
+  <defs>
+    <linearGradient id="orb" x1="68" y1="97" x2="202" y2="231" gradientUnits="userSpaceOnUse"><stop stop-color="#17394B"/><stop offset="1" stop-color="#0D192B"/></linearGradient>
+    <linearGradient id="bars" x1="110" y1="126" x2="162" y2="193" gradientUnits="userSpaceOnUse"><stop stop-color="#A8F9DE"/><stop offset="1" stop-color="#86ACFF"/></linearGradient>
+  </defs>
+  <rect width="760" height="288" rx="20" fill="#111A27"/>
+  <rect x="24.5" y="24.5" width="711" height="239" rx="15.5" fill="#192536" stroke="#2B3B50"/>
+  <text x="48" y="59" fill="#A6B7CD" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1.3">PLAYING A GAME</text>
+  <rect x="48" y="86" width="152" height="152" rx="31" fill="url(#orb)"/>
+  <circle cx="124" cy="162" r="53" stroke="#669AAF" stroke-opacity=".5"/>
+  <ellipse cx="124" cy="162" rx="59" ry="20" transform="rotate(-35 124 162)" stroke="#83EBD6" stroke-opacity=".6"/>
+  <circle cx="124" cy="162" r="29" fill="#18384B"/>
+  <g fill="url(#bars)"><rect x="104" y="150" width="9" height="25" rx="4.5"/><rect x="120" y="136" width="9" height="53" rx="4.5"/><rect x="136" y="144" width="9" height="38" rx="4.5"/></g>
+  <circle cx="167" cy="128" r="4" fill="#A8F9DE"/>
+  <circle cx="187" cy="225" r="22" fill="#192536"/>
+  <circle cx="187" cy="225" r="18" fill="#12323B"/>
+  <path d="m180 226 11-11 5 5-11 11-7 2 2-7Z" stroke="#83EBD6" stroke-width="2.7" stroke-linejoin="round"/>
+  <text x="230" y="111" fill="#F4F8FC" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Agent Presence</text>
+  <text x="230" y="148" fill="#E4EDF7" font-family="system-ui,sans-serif" font-size="18" font-weight="600">Editing code</text>
+  <text x="230" y="180" fill="#B4C7DC" font-family="system-ui,sans-serif" font-size="16">Codex · GPT-6.1 Sol · high</text>
+  <text x="230" y="214" fill="#8FA7C1" font-family="system-ui,sans-serif" font-size="14">12:34 elapsed</text>
+</svg>
