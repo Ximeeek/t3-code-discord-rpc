@@ -175,6 +175,17 @@ it("keeps approval and question states accurate and counts background children o
     }).phase,
   ).toBe("running");
   expect(deriveDiscordPresenceThread({ ...source, childApproval: true }).phase).toBe("approval");
+  expect(
+    deriveDiscordPresenceThread({
+      ...source,
+      thread: {
+        ...thread,
+        status: "idle",
+        activeRunId: null,
+        pendingRuntimeRequest: { ...pending, kind: "user_input", blocking: false },
+      },
+    }).phase,
+  ).toBe("idle");
   const childId = NodeId.make("child");
   const result = deriveDiscordPresenceThread({
     ...source,

@@ -23,7 +23,7 @@ export function discordProjectKey(environmentId: string, projectId: string): str
 export function discordThreadIsRunning(thread: OrchestrationV2ThreadShell): boolean {
   return (
     RUNNING.has(thread.activityRunStatus ?? thread.status) ||
-    thread.pendingRuntimeRequest !== null ||
+    (thread.pendingRuntimeRequest !== null && thread.pendingRuntimeRequest.blocking !== false) ||
     thread.pendingBackgroundTasks?.some((task) => task.kind === "subagent" || task.awaited) === true
   );
 }
