@@ -1,4 +1,5 @@
 import { EasDeviceHostConfigs, SimlockDeviceHostConfigs, SshDeviceHostConfigs } from "./device.ts";
+import { DiscordPresenceSettings, DEFAULT_DISCORD_PRESENCE_SETTINGS } from "./discordPresence.ts";
 import {
   AuthOrchestrationOperateScope,
   AuthAccessWriteScope,
@@ -422,6 +423,9 @@ export const VoiceTranscriptionDestination = Schema.Union([
 export type VoiceTranscriptionDestination = typeof VoiceTranscriptionDestination.Type;
 
 export const ClientSettingsSchema = Schema.Struct({
+  discordPresence: DiscordPresenceSettings.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_DISCORD_PRESENCE_SETTINGS)),
+  ),
   notificationMode: NotificationMode.pipe(
     Schema.withDecodingDefault(Effect.succeed("off" as const)),
   ),
@@ -2166,6 +2170,7 @@ export function requiredScopesForProjectMutation(
 }
 
 export const ClientSettingsPatch = Schema.Struct({
+  discordPresence: Schema.optionalKey(DiscordPresenceSettings),
   notificationMode: Schema.optionalKey(NotificationMode),
   inAppNotificationsEnabled: Schema.optionalKey(Schema.Boolean),
   diffColorScheme: Schema.optionalKey(DiffColorScheme),
