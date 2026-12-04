@@ -57,6 +57,14 @@ Exercise **Hide now**, **Show again**, disable, and quit. Presence should clear 
 
 An automated fake-IPC pass proves protocol framing and payload filtering, but cannot prove Discord's actual profile rendering, asset upload, or account sharing. Record real-Discord verification separately from fake-server results.
 
+Once you own an application, an optional connection check publishes only a generic **Coding session** card for 15 seconds, then clears it. Stop any other instance publishing this application's activity first:
+
+```sh
+vp run discord:smoke --application-id YOUR_APPLICATION_ID --confirm-public
+```
+
+This command requires explicit opt-in on each run. A successful acknowledgement proves that the local Discord client accepted the payload; check your profile separately to verify sharing and artwork.
+
 ## Flatpak and Snap
 
 The integration searches Windows named pipes `discord-ipc-0` through `discord-ipc-9`. On Linux and macOS it checks `XDG_RUNTIME_DIR`, `TMPDIR`, `TMP`, `TEMP`, and `/tmp`, plus common Discord Flatpak and Snap socket directories.

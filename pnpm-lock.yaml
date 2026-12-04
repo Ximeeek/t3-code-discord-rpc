@@ -2703,6 +2703,9 @@ importers:
       '@t3tools/contracts':
         specifier: workspace:*
         version: link:../packages/contracts
+      '@t3tools/discord-presence':
+        specifier: workspace:*
+        version: link:../packages/discord-presence
       '@t3tools/provider-testing':
         specifier: workspace:*
         version: link:../packages/provider-testing
