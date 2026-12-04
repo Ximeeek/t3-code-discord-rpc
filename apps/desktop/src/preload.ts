@@ -166,6 +166,16 @@ contextBridge.exposeInMainWorld("desktopBridge", {
   getClientSettings: () => ipcRenderer.invoke(IpcChannels.GET_CLIENT_SETTINGS_CHANNEL),
   setClientSettings: (settings) =>
     ipcRenderer.invoke(IpcChannels.SET_CLIENT_SETTINGS_CHANNEL, settings),
+  discordPresence: {
+    update: (snapshot) => ipcRenderer.invoke(IpcChannels.DISCORD_PRESENCE_UPDATE_CHANNEL, snapshot),
+    getStatus: () => ipcRenderer.invoke(IpcChannels.DISCORD_PRESENCE_GET_STATUS_CHANNEL),
+    onStatus: (listener) => {
+      const handler = (_event: Electron.IpcRendererEvent, status: Parameters<typeof listener>[0]) =>
+        listener(status);
+      ipcRenderer.on(IpcChannels.DISCORD_PRESENCE_STATUS_CHANNEL, handler);
+      return () => ipcRenderer.removeListener(IpcChannels.DISCORD_PRESENCE_STATUS_CHANNEL, handler);
+    },
+  },
   requestSnapShotPermissions: (includeAccessibility) =>
     ipcRenderer.invoke(IpcChannels.REQUEST_SNAP_SHOT_PERMISSIONS_CHANNEL, includeAccessibility),
   getSnapShotState: () => ipcRenderer.invoke(IpcChannels.GET_SNAP_SHOT_STATE_CHANNEL),

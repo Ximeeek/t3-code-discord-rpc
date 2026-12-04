@@ -190,4 +190,43 @@ describe("Discord presence lifecycle", () => {
     await controller.dispose();
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  it.each(["field", "project"])(
+    "clears immediately on a %s opt-out with other work still running",
+    async (kind) => {
+      await using discord = await fakeDiscord();
+      using clock = fakeClock();
+      const controller = new DiscordPresenceController({ paths: [discord.path], now: clock.now });
+      try {
+        const settings = presenceSettings({ showTitle: true });
+        const snapshot = presenceSnapshot([
+          presenceThread({ title: "Private sprint", updatedAt: NOW + 1 }),
+          presenceThread({ id: "other", projectKey: "other/project", title: "Public work" }),
+        ]);
+        const connected = statusWhen(controller, "connected");
+        controller.update(snapshot, settings);
+        await connected;
+        await discord.frames.next();
+        await discord.frames.next();
+        const next =
+          kind === "field"
+            ? { ...settings, showTitle: false }
+            : { ...settings, hiddenProjectKeys: ["environment-1/project-1"] };
+        controller.update(snapshot, next);
+        expect(await discord.frames.next()).toMatchObject({ body: { args: { activity: null } } });
+        expect(controller.getStatus()).toEqual({ state: "hidden", activity: null });
+        const republished = statusWhen(controller, "connected");
+        await clock.advance(15_000);
+        await republished;
+        expect(await discord.frames.next()).toMatchObject({ opcode: 0 });
+        const frame = await discord.frames.next();
+        expect(frame).toMatchObject({
+          body: { args: { activity: buildDiscordPresence(snapshot, next) } },
+        });
+        expect(JSON.stringify(frame)).not.toContain("Private sprint");
+      } finally {
+        await controller.dispose();
+      }
+    },
+  );
 });

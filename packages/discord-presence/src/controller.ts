@@ -15,6 +15,18 @@ import { connectDiscordIpc, isDiscordIpcError, type DiscordIpcConnection } from 
 const decodeSettings = Schema.decodeUnknownOption(DiscordPresenceSettings);
 const decodeSnapshot = Schema.decodeUnknownOption(DiscordPresenceSnapshot);
 const SEND_INTERVAL_MS = 15_000;
+const PUBLIC_FIELDS = [
+  "showActivity",
+  "showModel",
+  "showEffort",
+  "showElapsed",
+  "showSubagents",
+  "showTitle",
+  "showProject",
+  "showBranch",
+  "showDiffStats",
+  "showSessionStats",
+] as const;
 
 export class DiscordPresenceController {
   #settings = DEFAULT_DISCORD_PRESENCE_SETTINGS;
@@ -89,9 +101,15 @@ export class DiscordPresenceController {
     const parsedSettings = decodeSettings(settings);
     const next = Option.getOrElse(parsedSettings, () => DEFAULT_DISCORD_PRESENCE_SETTINGS);
     const changedApplication = next.applicationId !== this.#settings.applicationId;
+    const lessSharing =
+      PUBLIC_FIELDS.some((field) => this.#settings[field] && !next[field]) ||
+      next.hiddenProjectKeys.some((key) => !this.#settings.hiddenProjectKeys.includes(key));
     this.#settings = next;
     this.#snapshot = Option.getOrNull(decodeSnapshot(snapshot));
-    if (changedApplication) this.#disconnect();
+    if (changedApplication || lessSharing) {
+      this.#disconnect();
+      this.#publish({ state: "hidden", activity: null });
+    }
     clearTimeout(this.#idleTimer);
     this.#idleTimer = undefined;
     const activity = this.#activity();
