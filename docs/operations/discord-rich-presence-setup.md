@@ -51,7 +51,7 @@ Run an isolated source build, with Discord open on the same machine:
 vp run dev:desktop --home-dir .t3/discord-dev --no-seed
 ```
 
-Do not use an installed app's `~/.t3/userdata`. Open **Settings → Discord** and begin with all optional free-text fields off. Use **Replay (dev)** to exercise recorded turn states without a paid provider. Compare the selected live preview, the connection status, and the activity visible in Discord. Sample previews illustrate possible states; choosing a sample does not publish a fake activity.
+Do not use an installed app's `~/.t3/userdata`. Open **Settings → Discord** and begin with all optional free-text fields off. Configure a provider or use the free Replay steps below. Compare the selected live preview, the connection status, and the activity visible in Discord. Sample previews illustrate possible states; choosing a sample does not publish a fake activity.
 
 Exercise **Hide now**, **Show again**, disable, and quit. Presence should clear on each hiding path. Reopen Discord while work is running and allow the reconnect backoff to complete. Routine activity updates wait at least 15 seconds between sends and coalesce changes; this is intentional. The elapsed timer remains anchored to the turn, rather than restarting on every update.
 
@@ -64,6 +64,18 @@ vp run discord:smoke --application-id YOUR_APPLICATION_ID --confirm-public
 ```
 
 This command requires explicit opt-in on each run. A successful acknowledgement proves that the local Discord client accepted the payload; check your profile separately to verify sharing and artwork.
+
+## Try free Replay turns
+
+The source server registers **Replay (dev)**, which plays recorded turns through the real provider adapter. The bundled desktop server does not include its development script. Keep the desktop app running and start a source server in another terminal:
+
+```sh
+vp run dev:server --home-dir .t3/discord-replay --no-seed --port 13973
+```
+
+In the desktop app, open **Settings → Environments → Add environment**, use `http://127.0.0.1:13973` as the host, and enter the pairing code printed by this source server. Use the printed code rather than opening its pairing URL: that URL may point to the separate web development port. If the port is already occupied, choose another and use the actual server port shown in the output.
+
+Add a project in this environment. In its new-thread composer, choose **Replay (dev)** and **Showcase**, then send a short message. Use the approval-required runtime mode to pause at the recorded permission request. Open the thread to load its detailed activity, then compare Discord settings with the received activity. Other scenarios include a question, plans and reads, command output, and a long stream. Replay uses no paid model for these turns; avoid generated-title actions or other features that use a separate configured model.
 
 ## Flatpak and Snap
 

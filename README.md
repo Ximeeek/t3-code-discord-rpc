@@ -69,7 +69,9 @@ vp run dev:desktop --home-dir .t3/discord-dev --no-seed
 
 Vite+ supplies the pinned Node version and workspace package manager. The explicit home directory keeps this development app separate from an installed app's data. Do not point it at `~/.t3/userdata`. The dev runner prints the actual ports; do not set `VITE_HTTP_URL` or `VITE_WS_URL`.
 
-Use **Replay (dev)** to try recorded agent turns without paying a model provider. For your own work, configure a provider in Settings as described in the [upstream user guides](./docs/user/README.md). Local development still includes inherited upstream UI; this source fork does not distribute branded binaries. Rebrand the application, icons, and protected marks before redistributing any build, as required by [TRADEMARK.md](./TRADEMARK.md).
+For your own work, configure a provider in Settings as described in the [upstream user guides](./docs/user/README.md). To try free recorded turns with **Replay (dev)**, also start a source server and connect it as an environment; the bundled desktop server does not register Replay. Follow the [Replay setup steps](./docs/operations/discord-rich-presence-setup.md#try-free-replay-turns).
+
+Local development still includes inherited upstream UI; this source fork does not distribute branded binaries. Rebrand the application, icons, and protected marks before redistributing any build, as required by [TRADEMARK.md](./TRADEMARK.md).
 
 Rebuild original Discord art from the committed SVG sources:
 
@@ -117,7 +119,7 @@ Resolve any merge conflicts before running checks and pushing. Merge upstream hi
 
 ## Limits and attribution
 
-Presence runs only in the desktop app. Web and mobile do not connect to Discord IPC, and settings are local to this client. Offline or removed environments do not contribute live activity. Providers expose different levels of detail; work without a reliable event kind is shown as generic activity. Extra statistics use already available client state rather than fetching more data. Discord controls profile visibility, layout, caching, and application approval behavior.
+Presence runs only in the desktop app. Web and mobile do not connect to Discord IPC, and settings are local to this client. Offline or removed environments do not contribute live activity. Providers expose different levels of detail; work without a reliable event kind is shown as generic activity. Extra statistics use already available client state rather than fetching more data: diff totals cover the selected turn, and session totals cover loaded completed turns, not lifetime history. Discord controls profile visibility, layout, caching, and application approval behavior.
 
 The source preserves the full history and MIT attribution of [pingdotgg/t3code](https://github.com/pingdotgg/t3code). Prior art reviewed for the design includes [StiensWout's privacy-safe presence proposal](https://github.com/pingdotgg/t3code/pull/5714), [snekxs's desktop presence proposal](https://github.com/pingdotgg/t3code/pull/18346), and [5djr's extension-host experiment](https://github.com/pingdotgg/t3code/pull/44643). Those proposals informed ownership, reconnect, and privacy decisions; this integration is developed independently. Upstream closed presence as outside its product scope, so direct feature requests to this fork.
 

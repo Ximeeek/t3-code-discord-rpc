@@ -70,5 +70,12 @@ Native modules never load on the Electron main process startup path. Native capa
 crash or stall (such as accessibility or window-capture helpers) run in isolated child processes or
 workers with deadlines, never as top-level imports in main.
 
+Discord presence belongs to the desktop client, including when its agents run on remote servers.
+Only that machine can reach its Discord IPC socket, and sharing preferences must not follow a
+server to other clients. The renderer reduces the already connected environments' state; Electron
+main validates it against saved client preferences and owns the local transport. Keep the final
+privacy gate shared with the preview, rather than adding provider content or presence fields to
+server subscriptions.
+
 See the [glossary](./00_glossary.md) for shared terms and the
 [development runbook](../operations/00_development.md) for setup and checks.
