@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./discord-presence": {
+      "types": "./src/discordPresence.ts",
+      "default": "./src/discordPresence.ts"
+    },
     "./pull-request-diff-fold": {
       "types": "./src/pullRequestDiffFold.ts",
       "default": "./src/pullRequestDiffFold.ts"
