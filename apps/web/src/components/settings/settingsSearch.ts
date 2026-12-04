@@ -30,6 +30,7 @@ export type SettingsPath =
   | "/settings/providers"
   | "/settings/threads"
   | "/settings/browser"
+  | "/settings/discord"
   | "/settings/devices"
   | "/settings/scheduled-tasks"
   | "/settings/source-control"
@@ -108,6 +109,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/providers": msg("Providers"),
   "/settings/threads": msg("Threads"),
   "/settings/browser": msg("Browser"),
+  "/settings/discord": msg("Discord"),
   "/settings/devices": msg("Devices"),
   "/settings/scheduled-tasks": msg("Scheduled tasks"),
   "/settings/source-control": msg("Source control & issues"),
@@ -148,6 +150,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
       "/settings/keybindings",
       "/settings/voice",
       "/settings/snap-shot",
+      "/settings/discord",
     ],
   },
   {
@@ -182,9 +185,15 @@ const SETTINGS_NAV_GROUPS_WITHOUT_SECRETS = ALL_SETTINGS_NAV_GROUPS.map((group) 
 
 /** Sidebar groups; Secrets shows only when some environment's server enables secret providers. */
 export function settingsNavGroups(hasSecretProvidersEnvironment: boolean) {
-  return hasSecretProvidersEnvironment
+  const groups = hasSecretProvidersEnvironment
     ? ALL_SETTINGS_NAV_GROUPS
     : SETTINGS_NAV_GROUPS_WITHOUT_SECRETS;
+  return isElectron
+    ? groups
+    : groups.map((group) => ({
+        ...group,
+        paths: group.paths.filter((path) => path !== "/settings/discord"),
+      }));
 }
 
 export function keybindingSearchAnchorId<Command extends KeybindingCommand>(command: Command) {
@@ -251,6 +260,55 @@ const SOURCE_CONTROL_HOST_TERMS = sourceControlClients.definitions
   .join(" ");
 
 export const SETTINGS_SEARCH_ITEMS = [
+  {
+    id: "discord-presence",
+    title: msg("Share activity on Discord"),
+    to: "/settings/discord",
+    searchTerms: ["rich presence playing profile status enable activity"],
+    desktopOnly: true,
+  },
+  {
+    id: "discord-application",
+    title: msg("Discord application ID"),
+    to: "/settings/discord",
+    searchTerms: ["client id setup developer portal"],
+    desktopOnly: true,
+  },
+  {
+    id: "discord-hide",
+    title: msg("Hide Discord activity"),
+    to: "/settings/discord",
+    searchTerms: ["hide now show again private pause"],
+    desktopOnly: true,
+  },
+  {
+    id: "discord-fields",
+    title: msg("Discord activity details"),
+    to: "/settings/discord",
+    searchTerms: ["model effort subagents elapsed timer"],
+    desktopOnly: true,
+  },
+  {
+    id: "discord-extras",
+    title: msg("Discord optional details"),
+    to: "/settings/discord",
+    searchTerms: ["thread title project name branch diff session statistics privacy"],
+    desktopOnly: true,
+  },
+  {
+    id: "discord-idle",
+    title: msg("Discord idle timeout"),
+    to: "/settings/discord",
+    searchTerms: ["clear after idle minutes"],
+    desktopOnly: true,
+  },
+  {
+    id: "discord-projects",
+    title: msg("Never show projects on Discord"),
+    to: "/settings/discord",
+    searchTerms: ["hide project deny list privacy exclusion"],
+    desktopOnly: true,
+  },
   {
     id: "storage-worktree-keep-when",
     targetId: "storage-worktrees",
@@ -1581,6 +1639,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/providers": null,
   "/settings/threads": null,
   "/settings/browser": null,
+  "/settings/discord": null,
   "/settings/devices": null,
   "/settings/source-control": "environment-defaults",
   "/settings/worktrees": "project-defaults",
